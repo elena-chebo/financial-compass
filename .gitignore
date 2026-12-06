@@ -1,0 +1,17 @@
+node_modules
+ dist
+.env
+.env.local
+playwright-report
+test-results
+.pnpm-store
+*.tsbuildinfo
+dist
+.env.test-users
+
+.env*
+!.env.example
+!.env.test
+.vercel/
+.netlify/
+.artifacts/
