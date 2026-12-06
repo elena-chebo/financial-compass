@@ -50,6 +50,14 @@ test('потерянный ответ после записи не создаё�
  await page.unroute('**/rest/v1/scenarios*');await page.getByRole('button',{name:'Подтвердить',exact:true}).click();await expect(page.getByRole('status')).toContainText('Сценарий сохранён');await page.getByRole('button',{name:'Мои сценарии',exact:true}).click();await expect(page.getByRole('heading',{name:title,exact:true})).toHaveCount(1);
 });
 
+test('сохранение выбранных вариантов позже и дешевле',async({page})=>{
+ test.skip(!env.TEST_USER_A_EMAIL||!env.TEST_USER_A_PASSWORD,'Нужен тестовый пользователь.');
+ await page.goto('/');await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByLabel('Email',{exact:true}).fill(env.TEST_USER_A_EMAIL!);await page.getByLabel('Пароль',{exact:true}).fill(env.TEST_USER_A_PASSWORD!);await page.getByRole('button',{name:'Войти',exact:true}).last().click();await expect(page.getByRole('button',{name:'Выйти',exact:true})).toBeVisible();
+ for(const label of ['Купить позже','Купить дешевле']){
+  await page.goto('/#calculator');await expect(page.getByRole('button',{name:'Выйти',exact:true})).toBeVisible();const title=`${label} ${Date.now()}`;await page.getByLabel('Название покупки',{exact:true}).fill(title);await page.getByRole('button',{name:'Рассчитать последствия'}).click();await page.locator('.scenario').filter({hasText:label}).click();await page.getByRole('button',{name:'Сохранить выбранный вариант'}).click();await page.getByRole('button',{name:'Подтвердить',exact:true}).click();await expect(page.getByRole('status')).toContainText('Сценарий сохранён');await page.reload();await page.getByRole('button',{name:'Мои сценарии',exact:true}).click();await expect(page.locator('.saved').filter({hasText:title})).toContainText(label);
+ }
+});
+
 test('значения панели совпадают с исходным журналом событий',async({page},testInfo)=>{
  test.skip(!env.TEST_USER_B_EMAIL||!env.TEST_USER_B_PASSWORD,'Нужен администратор.');
  const {createClient}=await import('@supabase/supabase-js');
@@ -70,5 +78,5 @@ test('значения панели совпадают с исходным жу�
  }
  const snapshot={captured_at:new Date().toISOString(),url:page.url(),window_count:raw.length,metrics:snapshots};
  await testInfo.attach('metrics-audit',{body:JSON.stringify(snapshot,null,2),contentType:'application/json'});console.log('METRICS_AUDIT',JSON.stringify(snapshot));
- await page.screenshot({path:'test-results/metrics-production.png',fullPage:true});
+ await page.getByRole('checkbox',{name:'Учебные записи'}).check();await page.setViewportSize({width:390,height:844});await page.screenshot({path:'test-results/metrics-production.png',fullPage:true});await page.getByRole('button',{name:'Калькулятор',exact:true}).click();await page.screenshot({path:'test-results/calculator-production-mobile.png',fullPage:true});
 });

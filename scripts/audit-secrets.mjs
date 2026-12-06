@@ -2,7 +2,7 @@ import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 const candidates=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
 const privateValues=[];
-if(existsSync('.env.test-users'))for(const line of readFileSync('.env.test-users','utf8').split('\n')){
+for(const envPath of ['.env.test-users','.env.local'])if(existsSync(envPath))for(const line of readFileSync(envPath,'utf8').split('\n')){
  const [key,...parts]=line.split('=');if(/PASSWORD|TOKEN|SECRET/.test(key)&&parts.join('='))privateValues.push(parts.join('='));
 }
 const patterns=[/sb_secret_[A-Za-z0-9_-]{12,}/,/gh[pousr]_[A-Za-z0-9]{20,}/,/-----BEGIN [A-Z ]*PRIVATE KEY-----/];

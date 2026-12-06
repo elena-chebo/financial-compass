@@ -2,6 +2,14 @@
 
 Учебный MVP для оценки влияния крупной покупки на накопления и финансовую цель без сокращения привычных ежемесячных расходов. React, TypeScript, Vite, Supabase Auth и PostgreSQL с RLS.
 
+## Ссылки для сдачи
+
+- [Опубликованное приложение](https://financial-compass-phi.vercel.app/)
+- [Панель метрик](https://financial-compass-phi.vercel.app/#metrics) — вход администратором
+- [GitHub](https://github.com/elena-chebo/financial-compass)
+- [Отчёт ДЗ №2](docs/HW2_REPORT.md)
+- [Проверка опубликованной версии](docs/production-verification.md)
+
 ## Сценарий
 
 Введите доход, расходы и накопления; добавьте покупку и необязательную цель. Сравните «купить сейчас», «купить позже» и «купить дешевле», выберите вариант и подтвердите сохранение. Сохранённый сценарий можно открыть и изменить.
@@ -93,4 +101,6 @@ TEST_APP_URL=https://YOUR_APP_DOMAIN node --env-file=.env.test-users node_module
 
 ## Материалы ДЗ №2
 
-[Отчёт](docs/HW2_REPORT.md), [метрики](docs/metrics.md), [план и статус миграции](supabase/MIGRATION_PLAN.md). Фактические production-ссылки и результаты размещаются после публикации. История коммитов оформлена по частям при подготовке сдачи; она не имитирует задним числом весь процесс разработки.
+[Отчёт](docs/HW2_REPORT.md), [метрики](docs/metrics.md), [план и статус миграции](supabase/MIGRATION_PLAN.md). Production опубликован 6 декабря 2026; результаты и снимок метрик — в docs/production-verification.md и docs/metrics-production-snapshot.json. История коммитов оформлена по частям при подготовке сдачи; она не имитирует задним числом весь процесс разработки.
+
+Первый production-деплой выполнен официальным Vercel CLI из проверенного checkout. Автоматическая привязка Vercel к GitHub не включалась; GitHub CI проверяет каждый push, а повторная публикация выполняется `vercel deploy --prod` из привязанного каталога. Вход по email/паролю проверен на production; URL подтверждения email в Supabase пока сохраняет исходную настройку проекта, поскольку регистрация пользователей не входит в интерфейс MVP.
