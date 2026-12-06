@@ -49,3 +49,26 @@ test('потерянный ответ после записи не создаё�
  await page.getByRole('button',{name:'Сохранить выбранный вариант'}).click();await page.getByRole('button',{name:'Подтвердить',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible({timeout:20000});
  await page.unroute('**/rest/v1/scenarios*');await page.getByRole('button',{name:'Подтвердить',exact:true}).click();await expect(page.getByRole('status')).toContainText('Сценарий сохранён');await page.getByRole('button',{name:'Мои сценарии',exact:true}).click();await expect(page.getByRole('heading',{name:title,exact:true})).toHaveCount(1);
 });
+
+test('значения панели совпадают с исходным журналом событий',async({page},testInfo)=>{
+ test.skip(!env.TEST_USER_B_EMAIL||!env.TEST_USER_B_PASSWORD,'Нужен администратор.');
+ const {createClient}=await import('@supabase/supabase-js');
+ const db=createClient(env.TEST_SUPABASE_URL!,env.TEST_SUPABASE_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});
+ const auth=await db.auth.signInWithPassword({email:env.TEST_USER_B_EMAIL!,password:env.TEST_USER_B_PASSWORD!});expect(auth.error).toBeNull();
+ const raw:any[]=[];for(let offset=0;offset<10000;offset+=1000){const {data,error}=await db.from('events').select('*').order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+999);expect(error).toBeNull();raw.push(...(data||[]));if(!data||data.length<1000)break;}
+ await page.goto('/#metrics');await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByLabel('Email',{exact:true}).fill(env.TEST_USER_B_EMAIL!);await page.getByLabel('Пароль',{exact:true}).fill(env.TEST_USER_B_PASSWORD!);await page.getByRole('button',{name:'Войти',exact:true}).last().click();await expect(page.getByRole('heading',{name:'Как считаются показатели'})).toBeVisible();
+ const snapshots=[];
+ for(const mode of [true,false]){
+  await page.getByRole('checkbox',{name:'Учебные записи'}).setChecked(mode);
+  const rows=raw.filter(x=>x.is_educational===mode);
+  const values={started:new Set(rows.filter(x=>x.kind==='started').map(x=>x.calculation_id)).size,completed:new Set(rows.filter(x=>x.kind==='completed').map(x=>x.calculation_id)).size,saved:new Set(rows.filter(x=>x.kind==='saved').map(x=>x.calculation_id)).size,save_error:rows.filter(x=>x.kind==='save_error').length};
+  for(const [key,label] of [['started','Начатые'],['completed','Завершённые'],['saved','Сохранённые'],['save_error','Ошибки сохранения']] as const)await expect(page.locator('.metric').filter({hasText:label}).locator('strong')).toHaveText(String(values[key]));
+  const latest=new Map();for(const e of rows.filter(x=>x.kind==='saved'))if(!latest.has(e.calculation_id))latest.set(e.calculation_id,e);
+  const choices=Object.fromEntries(['now','later','cheaper'].map(c=>[c,[...latest.values()].filter(x=>x.choice===c).length]));
+  for(const [c,label] of [['now','Купить сейчас'],['later','Купить позже'],['cheaper','Купить дешевле']])await expect(page.getByText(`${label}: ${choices[c]} (${latest.size?Math.round(choices[c]/latest.size*100):0}%)`,{exact:true})).toBeVisible();
+  snapshots.push({is_educational:mode,...values,choices,event_ids:rows.map(x=>x.id)});
+ }
+ const snapshot={captured_at:new Date().toISOString(),url:page.url(),window_count:raw.length,metrics:snapshots};
+ await testInfo.attach('metrics-audit',{body:JSON.stringify(snapshot,null,2),contentType:'application/json'});console.log('METRICS_AUDIT',JSON.stringify(snapshot));
+ await page.screenshot({path:'test-results/metrics-production.png',fullPage:true});
+});

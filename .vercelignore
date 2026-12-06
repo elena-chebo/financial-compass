@@ -1,0 +1,12 @@
+.git
+.env*
+!.env.example
+!.env.test
+node_modules
+test-results
+playwright-report
+.pnpm-store
+.artifacts
+supabase
+tests
+scripts

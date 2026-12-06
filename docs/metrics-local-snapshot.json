@@ -1,0 +1,73 @@
+{
+  "scope": "Local UI connected to hosted Supabase; not a production deployment verification",
+  "metrics": [
+    {
+      "saved": 14,
+      "choices": {
+        "now": 14
+      },
+      "started": 13,
+      "completed": 13,
+      "event_ids": [
+        "5b151e5f-495a-4584-a534-2517d06e4001",
+        "444dfe54-dd07-48c6-9053-537e8105a953",
+        "64a5e6d9-f5c0-4855-a0aa-4c99929bc75c",
+        "ce7b3b93-6511-443d-a86b-d53042218b45",
+        "f49aafff-df65-4b73-897e-e015d173f7aa",
+        "43546ecf-d17e-474e-9c3b-010fff6e360f",
+        "e6f1930e-30ad-4e69-aabe-69ad78309082",
+        "02c87be2-fbd9-4d57-8c4d-a76bd1641e2a",
+        "37640b3d-20af-4cbc-89df-3bc957aed453",
+        "7fcbc325-a2bf-407b-ba93-282b149d2c03",
+        "14c2a2ad-caea-4f0b-943c-5f503cd62da4",
+        "b5d5f3ac-088d-4a0e-bd15-ef9d767fd00d",
+        "832fc036-9417-433b-947b-612b942dd9a1",
+        "6843cc8f-4ddc-4780-a679-87225ec6cb39",
+        "742bf677-f87a-4e08-9a69-7362964e0352",
+        "3b27c9b1-cb09-4497-91a2-7b3bd975608d",
+        "f97db7fe-7b87-4c49-8987-bdf3912dd8b6",
+        "a8414bfa-85bb-4032-b9a3-92bd3708af4d",
+        "f614ec54-d264-4067-a3cd-8e64360a857e",
+        "ca4e4a58-13e3-44d1-9d0e-0efa6cfa1f0e",
+        "27b2120e-c9e5-44b1-94e8-8d7c94fc1d95",
+        "44bafb20-6084-4d51-bd94-084a59f31d16",
+        "ab91cf15-ac4c-4384-81ea-a62fe79a9d23",
+        "942b688d-9e7c-4659-8647-00bad525ff40",
+        "20a4577e-fd2f-4331-94c6-c4d24617b37f",
+        "ac96ef66-c294-4d4c-873d-9f4cacf3fc95",
+        "aae2031f-411d-483d-a6ee-171b58f3d4bd",
+        "b31cb163-d7c4-4d21-b549-5c8d159463ed",
+        "a0835838-736a-460d-8467-0aab417d68ff",
+        "77fd3c89-7618-4e97-9aa6-6a4674959f9c",
+        "c4a5cef4-de69-4b41-885d-82ca3f69763d",
+        "8bab6ffe-7fa7-4d14-a253-be3ac218ac8a",
+        "efba320f-5274-4a9d-8354-7d35c8694b7c",
+        "f2b22f1b-1ec9-4031-97b6-06310ba3877c",
+        "3f819193-9fb9-4df6-960a-eb08817f9b46",
+        "eb603c77-731c-4a3e-81a4-2eeaff409252",
+        "a5cd3584-3330-46ad-a492-a9d95f1a6fd8",
+        "05efe6c8-af79-4de4-b1b4-329fe2d7d58c",
+        "c2aa0cf2-fcb6-44a8-8a4d-a5f9295da521",
+        "9e3a9d12-6046-43de-9fb6-ff887a32080d",
+        "d836645e-3a80-47f5-b249-4a24c863c5c8",
+        "fe9210fb-07a3-4783-b197-7c50c8736cbe",
+        "b03a066a-2733-455d-b64c-4c01d63ddbf8",
+        "6485deaa-4ecb-4e74-a3ba-a19a3f598a1e",
+        "813bd669-4e8e-4e2b-a23d-7241c5a36269"
+      ],
+      "save_error": 5,
+      "is_educational": true
+    },
+    {
+      "saved": 0,
+      "choices": {},
+      "started": 0,
+      "completed": 0,
+      "event_ids": [],
+      "save_error": 0,
+      "is_educational": false
+    }
+  ],
+  "captured_at": "2026-12-06T14:35:03.61486+00:00",
+  "window_count": 45
+}
