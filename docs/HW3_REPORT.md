@@ -1,6 +1,8 @@
 # ДЗ №3. Финансовый компас
 
-Черновик. Реальный экспорт в Google Calendar подтверждён 14 декабря 2026 года. [Вариант А](https://financial-compass-phi.vercel.app/) закреплён [тегом hw2-stable](https://github.com/elena-chebo/financial-compass/tree/hw2-stable). [Вариант Б](https://financial-compass-hw3-elena.vercel.app/) опубликован отдельно. [Метрики](https://financial-compass-hw3-elena.vercel.app/#metrics) доступны администратору.
+[Одностраничное резюме](HW3_SUMMARY.md) · [Скриншоты](screenshots/hw3/README.md)
+
+Реальный экспорт в Google Calendar подтверждён 14 декабря 2026 года. [Вариант А](https://financial-compass-phi.vercel.app/) закреплён [тегом hw2-stable](https://github.com/elena-chebo/financial-compass/tree/hw2-stable). [Вариант Б](https://financial-compass-hw3-elena.vercel.app/) опубликован отдельно. [Метрики](https://financial-compass-hw3-elena.vercel.app/#metrics) доступны администратору.
 
 ## Проверка опубликованной версии 14 декабря 2026
 
@@ -21,9 +23,9 @@
 Браузер → Google Identity Services → согласие и одноразовый код → подтверждение пользователя → POST /api/calendar → проверка сессии и сценария Supabase → обмен кода на сервере → Google Calendar primary → журнал calendar_runs и events → статус.
 
 1. В [Google Cloud](https://console.cloud.google.com/projectcreate) создайте или выберите учебный проект. Включите [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
-2. В Google Auth Platform заполните Branding, выберите External и Testing, добавьте свой Google-адрес в Test users. В Data Access добавьте только https://www.googleapis.com/auth/calendar.events.owned для собственного календаря.
+2. В Google Auth Platform заполните Branding, выберите External и Testing, добавьте свой Google-адрес в Test users. В Data Access добавьте только `https://www.googleapis.com/auth/calendar.events.owned` для собственного календаря.
 3. В [Clients](https://console.cloud.google.com/auth/clients) создайте Web application. В Authorized JavaScript origins укажите точный HTTPS origin варианта Б без пути. Для popup обмен кода использует тот же origin. См. [инструкцию Google](https://developers.google.com/identity/oauth2/web/guides/use-code-model).
-4. В Vercel проекта Б задайте VITE_GOOGLE_CLIENT_ID и серверный GOOGLE_CLIENT_SECRET как Sensitive. Не передавайте секрет в чат. Добавьте те же публичные параметры Supabase, что в А. Выполните повторную сборку.
+4. В Vercel проекта Б задайте VITE_GOOGLE_CLIENT_ID и серверный GOOGLE_CLIENT_SECRET типа Secret. Не передавайте секрет в чат. Добавьте те же публичные параметры Supabase, что в А. Выполните повторную сборку.
 5. Примените [миграцию](../supabase/hw3.sql) один раз. Она расширяет допустимые виды событий и создаёт журнал с RLS владельца. Войдите в Б, сохраните учебный сценарий и выберите экспорт. Подтвердите доступ и создание. Сверьте даты и шаги в Google Calendar, повторите с тем же Google-аккаунтом и проверьте количество событий.
 
 В основном календаре создаются отдельные напоминания на 09:00 локального времени. Суммы по умолчанию скрыты. Название покупки видно, поэтому не включайте в него финансовые данные. Сервер не сохраняет токены Google. Идентификатор плана зависит от пользователя, сценария и варианта. Версия определяется хешем параметров. Ключ события зависит от плана и даты. Перед вставкой проверяется существующее событие. Другая версия на той же дате вызывает конфликт. Старые даты автоматически не удаляются. При повторе используйте тот же календарь. Длинные операции могут прерваться по таймауту Vercel. Для проверки фактических попыток выполните запрос под владельцем.
@@ -116,7 +118,7 @@ from first_run f join public.calendar_runs r using (user_id,plan_id,version)
 order by r.attempt;
 ```
 
-[Памятка по снимкам](screenshots/hw3/README.md) · [Шаблон одностраничного резюме](HW3_SUMMARY.md). Технические прогоны не входят в результаты эксперимента.
+[Памятка по снимкам](screenshots/hw3/README.md) · [Одностраничное резюме](HW3_SUMMARY.md). Технические прогоны не входят в результаты эксперимента.
 
 ## Проверка финансовой согласованности
 
