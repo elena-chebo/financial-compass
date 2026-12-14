@@ -1,6 +1,12 @@
 # ДЗ №3. Финансовый компас
 
-Черновик. Реальная операция Google ещё не подтверждена. [Вариант А](https://financial-compass-phi.vercel.app/) закреплён [тегом hw2-stable](https://github.com/elena-chebo/financial-compass/tree/hw2-stable). Для Б нужен отдельный стабильный адрес Vercel.
+Черновик. Реальная операция Google ещё не подтверждена. [Вариант А](https://financial-compass-phi.vercel.app/) закреплён [тегом hw2-stable](https://github.com/elena-chebo/financial-compass/tree/hw2-stable). [Вариант Б](https://financial-compass-hw3-elena.vercel.app/) опубликован отдельно. [Метрики](https://financial-compass-hw3-elena.vercel.app/#metrics) доступны администратору.
+
+## Проверка опубликованной версии 14 декабря 2026
+
+Миграция calendar_runs_hw3 применена. Сервер отклонил запрос без сессии (401). Тест двух аккаунтов прошёл. Для чужого сценария получен ожидаемый отказ (400), чтение чужого журнала вернуло пустой список.
+
+Для учебного расчёта `4d3db1a2-269e-4ae5-bbe4-7ee7cd3f1550` тест передал признак отказа OAuth без вызова Google. Как и ожидалось, обе попытки вернули 502, журнал сохранил номера 1 и 2 со статусом failed, кодом denied и пустыми списками событий. Под администратором проверены две записи calendar_export_started, две calendar_export_failed и одна calendar_export_retried. Эти записи не относятся к пользовательскому эксперименту.
 
 ## Сценарий и модель
 
