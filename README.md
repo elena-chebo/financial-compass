@@ -104,3 +104,7 @@ TEST_APP_URL=https://YOUR_APP_DOMAIN node --env-file=.env.test-users node_module
 [Отчёт](docs/HW2_REPORT.md), [метрики](docs/metrics.md), [план и статус миграции](supabase/MIGRATION_PLAN.md). Production опубликован 6 декабря 2026; результаты и снимок метрик — в docs/production-verification.md и docs/metrics-production-snapshot.json. История коммитов оформлена по частям при подготовке сдачи; она не имитирует задним числом весь процесс разработки.
 
 Первый production-деплой выполнен официальным Vercel CLI из проверенного checkout. Автоматическая привязка Vercel к GitHub не включалась; GitHub CI проверяет каждый push, а повторная публикация выполняется `vercel deploy --prod` из привязанного каталога. Вход по email/паролю проверен на production; URL подтверждения email в Supabase пока сохраняет исходную настройку проекта, поскольку регистрация пользователей не входит в интерфейс MVP.
+
+## ДЗ №3
+
+Ветка codex/hw3 добавляет график и серверный экспорт. Для варианта А используйте тег hw2-stable. Настройка варианта Б, проверка и ограничения описаны в [черновике отчёта](docs/HW3_REPORT.md). Перед запуском примените supabase/hw3.sql после базовой схемы. Для локального запуска API нужен Vercel dev. В тестах Google заменён имитацией.
