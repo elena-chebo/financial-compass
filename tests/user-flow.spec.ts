@@ -20,3 +20,12 @@ test('ошибка сохранения отображается и можно �
 test('мобильный экран без горизонтальной прокрутки',async({page})=>{await page.setViewportSize({width:390,height:844});await expect(page.getByRole('button',{name:'Рассчитать последствия'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.getByRole('button',{name:'Рассчитать последствия'}).click();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);});
 
 test('скриншоты для визуальной проверки',async({page})=>{await page.screenshot({path:'test-results/desktop.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.screenshot({path:'test-results/mobile.png',fullPage:true});});
+test('план на мобильном экране',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.getByRole('button',{name:'Рассчитать последствия'}).click()
+ await page.locator('.scenario').nth(1).click()
+ await expect(page.locator('.schedule tbody tr')).toHaveCount(3)
+ await page.getByLabel('Ежемесячное пополнение').fill('40000')
+ await expect(page.locator('.plan')).toContainText('не успеть')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})

@@ -9,4 +9,6 @@ playwright-report
 .artifacts
 supabase
 tests
-scripts
+scripts/create-test-users.mjs
+scripts/prepare-second-user.mjs
+scripts/audit-secrets.mjs
