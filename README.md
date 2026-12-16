@@ -2,7 +2,7 @@
 
 [Открыть индивидуальный проект](https://financial-compass-year-elena.vercel.app/) · [Метрики для администратора](https://financial-compass-year-elena.vercel.app/#metrics)
 
-Ветка `codex/individual-project` добавляет план на 12 месяцев, сравнение траекторий и локальную выгрузку PDF в двух режимах. [Отчёт](docs/INDIVIDUAL_PROJECT_REPORT.md) · [Журнал ИИ](docs/INDIVIDUAL_PROJECT_AI_LOG.md) · [Годовой план](docs/screenshots/individual-result.png).
+Ветка `codex/individual-project` добавляет план на 12 месяцев, сравнение траекторий и локальную выгрузку PDF в двух режимах. [Отчёт](docs/INDIVIDUAL_PROJECT_REPORT.md) · [Интервью Р01 и выводы](docs/research/README.md) · [Журнал ИИ](docs/INDIVIDUAL_PROJECT_AI_LOG.md) · [Годовой план](docs/screenshots/individual-result.png).
 
 **PDF формируется и скачивается в обоих режимах без регистрации.** После расчёта нажмите «Скачать PDF», выберите, включать ли исходные финансовые данные, и нажмите «Скачать». По умолчанию исходные данные скрыты. [Результаты проверки](docs/INDIVIDUAL_PROJECT_REPORT.md#формирование-и-скачивание-pdf).
 
