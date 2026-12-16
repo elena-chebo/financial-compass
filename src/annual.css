@@ -1,0 +1,148 @@
+.modes,
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.modes {
+  background: #e4eee9;
+  border-radius: 16px;
+  padding: 5px;
+  width: fit-content;
+}
+.modes button,
+.purchases fieldset button {
+  padding: 13px;
+  background: transparent;
+  color: #205944;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.modes button[aria-pressed="true"] {
+  background: #194c3f;
+  color: white;
+}
+.purchases {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.purchases fieldset {
+  border: 1px solid #dde8e2;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr auto;
+  align-items: end;
+  border-radius: 14px;
+  gap: 12px;
+  margin: 18px 0;
+  min-width: 0;
+  padding: 15px;
+}
+.purchases legend {
+  color: #587367;
+  padding: 0 6px;
+}
+.purchases label,
+.chart label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+.purchases input,
+.purchases select,
+.chart select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #c4d7cd;
+  border-radius: 9px;
+  background: white;
+  color: #233b35;
+  font: inherit;
+}
+.purchases fieldset button {
+  color: #98412f;
+}
+.chart {
+  margin: 22px 0;
+  overflow: hidden;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+.chart span {
+  color: #95631c;
+}
+.chart summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.annual .metric strong {
+  font-size: clamp(16px, 1.5vw, 23px);
+  overflow-wrap: anywhere;
+}
+.annual .metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+.annual,
+.saved,
+.modal {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px) {
+  .purchases fieldset {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .purchases fieldset {
+    grid-template-columns: 1fr;
+  }
+  .modes {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+  .modes button {
+    flex: 1;
+    font-size: 14px;
+    padding: 12px 5px;
+  }
+  .actions > * {
+    width: 100%;
+  }
+  .chart svg {
+    min-width: 0;
+  }
+  .chart text {
+    font-size: 25px;
+  }
+}
+
+.form-grid:has(.purchases) .goal {
+  grid-column: auto;
+  grid-row: 1;
+  grid-column-start: 2;
+}
+.form-grid:has(.purchases) .goal .two {
+  grid-template-columns: 1fr;
+}
+.form-grid:has(.purchases) .goal .field {
+  margin-bottom: 16px;
+}
+.annual .metric span {
+  color: #50695d;
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  .form-grid:has(.purchases) {
+    grid-template-columns: 1fr;
+  }
+  .form-grid:has(.purchases) .goal {
+    grid-area: auto;
+    grid-row: 2;
+  }
+}

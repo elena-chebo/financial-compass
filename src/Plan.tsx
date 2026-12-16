@@ -9,7 +9,8 @@ export function Plan({input,choice,cheap,scenario,calc,log}:Props){
  const [amount,setAmount]=useState(Math.max(0,free)),[start,setStart]=useState(shift(now,1)),[show,setShow]=useState(false)
  const [msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[done,setDone]=useState(0)
  const lock=useRef(false),client=import.meta.env.VITE_GOOGLE_CLIENT_ID
- useEffect(()=>{void log('savings_plan_viewed')
+ const onView=useRef(log)
+ useEffect(()=>{void onView.current('savings_plan_viewed')
  if(client&&!document.querySelector('#gis')){const script=document.createElement('script');script.id='gis';script.src='https://accounts.google.com/gsi/client';document.head.append(script)}},[])
  function changed(){setDone(0);setMsg('');void log('savings_plan_updated')}
  let warning=''
@@ -44,6 +45,6 @@ export function Plan({input,choice,cheap,scenario,calc,log}:Props){
  <div className="schedule"><table><thead><tr><th>Дата</th><th>Взнос</th><th>Накоплено</th></tr></thead><tbody>{rows.map(row=><tr key={row.date}><td>{row.date.split('-').reverse().join('.')}</td><td>{row.sum.toLocaleString('ru-RU')} ₽</td><td>{row.total.toLocaleString('ru-RU')} ₽<progress max={plan?.cost} value={row.total}/></td></tr>)}</tbody></table></div>
  <label className="checkbox"><input type="checkbox" checked={show} onChange={e=>{setShow(e.target.checked);changed()}}/>Показывать суммы в календаре</label></fieldset>
  {!scenario&&<p>Для экспорта войдите и сохраните выбранный вариант.</p>}
- <button className="primary" disabled={!scenario||!plan||plan.late||busy||!!done} onClick={begin}>{busy?'Подключаем…':msg?'Повторить добавление':'Добавить план в календарь'}</button>
+ <button type="button" className="primary" disabled={!scenario||!plan||plan.late||busy||!!done} onClick={begin}>{busy?'Подключаем…':msg?'Повторить добавление':'Добавить план в календарь'}</button>
  {msg&&<p role="alert">{msg}</p>}{done>0&&<p role="status">План добавлен в календарь · {done} событий. <a href="https://calendar.google.com/" target="_blank" rel="noreferrer">Открыть календарь</a></p>}</section>
 }
