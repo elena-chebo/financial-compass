@@ -58,6 +58,14 @@ test("гость, авторизация, сохранение через Supaba
   await expect(page.locator(".purchases input").first()).toHaveValue(
     "Секретное название",
   );
+  await page.locator(".purchases input").last().fill("99999");
+  await click("Рассчитать план");
+  await click("Сохранить план");
+  await click("Подтвердить");
+  await expect(page.getByText("План сохранён", { exact: false })).toBeVisible();
+  await click("Мои сценарии");
+  await click("Открыть план");
+  await expect(page.locator(".purchases input").last()).toHaveValue("99999");
   await click("Выйти");
   await click("План на год");
   await expect(page.locator(".purchases input")).toHaveCount(0);

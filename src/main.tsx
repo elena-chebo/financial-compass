@@ -108,6 +108,8 @@ function App() {
         ...(user ? { user_id: user } : {}),
       });
       askYear(false);
+      listRevision.current++;
+      setYears([]);
       setNotice("План сохранён в «Мои сценарии».");
       await event("annual_plan_saved");
     } catch {
@@ -268,15 +270,20 @@ function App() {
     setResult(false);
     setNotice("");
   };
+  const listRevision = useRef(0);
   const load = React.useCallback(async () => {
+    const revision = ++listRevision.current;
+    setYears([]);
+    setSaved([]);
     setError("");
     const viewer = identity.current;
     void listYears()
       .then((v) => {
-        if (identity.current === viewer) setYears(v);
+        if (identity.current === viewer && listRevision.current === revision)
+          setYears(v);
       })
       .catch(() => {
-        if (identity.current === viewer)
+        if (identity.current === viewer && listRevision.current === revision)
           setError(
             "Годовые планы недоступны. Проверьте подключение и миграцию базы.",
           );
@@ -288,7 +295,8 @@ function App() {
           .select("*")
           .order("updated_at", { ascending: false });
         if (error) throw error;
-        if (identity.current === viewer) setSaved(data || []);
+        if (identity.current === viewer && listRevision.current === revision)
+          setSaved(data || []);
       } else setSaved(local.list());
     } catch {
       setError("Не удалось загрузить сценарии. Попробуйте ещё раз.");
