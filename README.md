@@ -1,3 +1,27 @@
+# Финансовый компас · Индивидуальный проект
+
+Ветка `codex/individual-project` добавляет план на 12 месяцев, сравнение траекторий и локальную выгрузку PDF в двух режимах. [Отчёт](docs/INDIVIDUAL_PROJECT_REPORT.md) · [Журнал ИИ](docs/INDIVIDUAL_PROJECT_AI_LOG.md) · [Годовой план](docs/screenshots/individual-result.png).
+
+**Локальная проверка без общей базы.** Node.js 24, pnpm 11.25.0. После `pnpm install --frozen-lockfile` запустите `pnpm dev:local`. Режим test использует учебное хранилище браузера. Не задавайте переменные облачной базы в окружении процесса. Для переноса расчёта откройте «Оценить покупку», выберите вариант и нажмите «Добавить в план на год». Для ручного ввода сразу откройте «План на год».
+
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm test:rls
+pnpm exec playwright install chromium
+pnpm exec playwright test --config=playwright.config.ts
+pnpm exec playwright test --config=playwright.session.config.ts
+# Необязательная проверка созданных документов с pdfplumber, pypdfium2 и Pillow
+python3 tests/check-pdf.py
+pnpm build
+node scripts/audit-secrets.mjs
+```
+
+[Миграция](supabase/individual_project.sql) рассчитана на базу после schema.sql и hw3.sql. К общей базе пока не применена. До согласования используйте локальный режим. Новая версия не опубликована. Все адреса Vercel ниже относятся к прежним версиям.
+
+---
+
 # Финансовый компас · ДЗ №3
 
 Приложение помогает оценить, как крупная покупка повлияет на накопления и финансовую цель, а затем составить график пополнений и добавить напоминания в Google Calendar.
